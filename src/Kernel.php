@@ -16,4 +16,11 @@ class Kernel extends BaseKernel
     {
         return ['prod', 'dev', 'test'];
     }
+
+    // on met l'heure de Paris pour que les dates (réservation, inscription...) soient justes
+    public function boot(): void
+    {
+        date_default_timezone_set('Europe/Paris');
+        parent::boot();
+    }
 }
