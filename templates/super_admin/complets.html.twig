@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'super_admin.complets'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">{{ 'super_admin.complets'|trans }}</h1>
+
+    <table class="table table-striped bg-white">
+        <thead>
+            <tr>
+                <th>{{ 'form.titre'|trans }}</th>
+                <th>{{ 'form.date'|trans }}</th>
+                <th>{{ 'form.lieu'|trans }}</th>
+                <th>{{ 'form.nb_places'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td><a href="{{ path('app_evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></td>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ evenement.lieu }}</td>
+                <td>{{ evenement.nbPlaces }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">{{ 'super_admin.aucun_complet'|trans }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_super_admin') }}">← {{ 'super_admin.titre'|trans }}</a>
+{% endblock %}

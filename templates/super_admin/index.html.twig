@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'super_admin.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">{{ 'super_admin.titre'|trans }}</h1>
+
+    <div class="d-flex gap-2 mb-4">
+        <a href="{{ path('app_super_admin_complets') }}" class="btn btn-dark">{{ 'super_admin.complets'|trans }}</a>
+        <a href="{{ path('app_super_admin_inscrits') }}" class="btn btn-dark">{{ 'super_admin.inscrits'|trans }}</a>
+    </div>
+
+    <h2 class="h4">{{ 'super_admin.reservations_par_evenement'|trans }}</h2>
+    <ul class="list-group">
+        {% for evenement in evenements %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ evenement.titre }} ({{ evenement.dateEvenement|date('d/m/Y') }})</span>
+                <a href="{{ path('app_super_admin_reservations', {id: evenement.id}) }}">{{ 'super_admin.voir_reservations'|trans }}</a>
+            </li>
+        {% else %}
+            <li class="list-group-item">{{ 'admin.evenements.aucun'|trans }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

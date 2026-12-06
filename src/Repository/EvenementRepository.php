@@ -37,4 +37,21 @@ class EvenementRepository extends ServiceEntityRepository
 
         return $qb->getQuery()->getResult();
     }
+
+    /**
+     * Requête personnalisée : les événements complets (plus aucune place restante).
+     * On additionne les places des réservations non annulées.
+     *
+     * @return Evenement[]
+     */
+    public function findComplets(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->leftJoin('e.reservations', 'r', 'WITH', 'r.etat = true')
+            ->groupBy('e.id')
+            ->having('e.nbPlaces <= COALESCE(SUM(r.nbPlaces), 0)')
+            ->orderBy('e.dateEvenement', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
