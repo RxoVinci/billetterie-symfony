@@ -1,0 +1,12 @@
+{# modèle commun pour toutes les pages d'erreur #}
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'erreur.titre'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <p class="display-1 fw-bold">{% block code %}{% endblock %}</p>
+        <p class="fs-4">{% block message %}{% endblock %}</p>
+        <a href="{{ path('app_home') }}" class="btn btn-dark">{{ 'erreur.retour'|trans }}</a>
+    </div>
+{% endblock %}

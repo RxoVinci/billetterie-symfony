@@ -1,0 +1,4 @@
+{% extends 'bundles/TwigBundle/Exception/_erreur.html.twig' %}
+
+{% block code %}{{ status_code }}{% endblock %}
+{% block message %}{{ 'erreur.autre'|trans }}{% endblock %}
