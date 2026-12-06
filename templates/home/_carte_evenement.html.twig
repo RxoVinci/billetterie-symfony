@@ -1,0 +1,10 @@
+<a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="card">
+    {% if evenement.affiche %}
+        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="250">
+    {% endif %}
+    <h2>{{ evenement.titre }}</h2>
+    <p>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
+    <p>{{ evenement.lieu }}</p>
+    <p>{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
+    <p>{{ evenement.categorie.nom }}</p>
+</a>
