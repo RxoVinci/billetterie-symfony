@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration des catégories{% endblock %}
+
+{% block body %}
+    <h1>Administration des catégories</h1>
+
+    <a href="{{ path('app_admin_categorie_new') }}" class="btn btn-success">Ajouter une catégorie</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Nombre d'événements</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for categorie in categories %}
+            <tr>
+                <td>{{ categorie.nom }}</td>
+                <td>{{ categorie.evenements|length }}</td>
+                <td>
+                    <a href="{{ path('app_admin_categorie_edit', {id: categorie.id}) }}" class="btn btn-warning">Modifier</a>
+                    {{ include('admin/categorie/_delete_form.html.twig') }}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">Aucune catégorie.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

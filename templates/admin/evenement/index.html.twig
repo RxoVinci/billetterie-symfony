@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration des événements{% endblock %}
+
+{% block body %}
+    <h1>Administration des événements</h1>
+
+    <a href="{{ path('app_admin_evenement_new') }}" class="btn btn-success">Ajouter un événement</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Date</th>
+                <th>Catégorie</th>
+                <th>Places restantes</th>
+                <th>Prix</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for evenement in evenements %}
+            <tr>
+                <td><a href="{{ path('app_evenement_show', {id: evenement.id}) }}">{{ evenement.titre }}</a></td>
+                <td>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ evenement.categorie.nom }}</td>
+                <td>{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
+                <td>{{ evenement.prix|number_format(2, ',', ' ') }} €</td>
+                <td>
+                    <a href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-warning">Modifier</a>
+                    {{ include('admin/evenement/_delete_form.html.twig') }}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">Aucun événement.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

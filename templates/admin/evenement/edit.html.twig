@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'événement{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ evenement.titre }} »</h1>
+
+    {% if evenement.affiche %}
+        <p>Affiche actuelle :</p>
+        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="200">
+    {% endif %}
+
+    {{ include('admin/evenement/_form.html.twig', {button_label: 'Modifier'}) }}
+
+    <a href="{{ path('app_admin_evenement_index') }}">Retour à la liste</a>
+{% endblock %}
