@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    # thème de formulaire Bootstrap 5 pour tous les formulaires
+    form_themes: ['bootstrap_5_layout.html.twig']
 
 when@test:
     twig:

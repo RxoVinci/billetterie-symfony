@@ -1,23 +1,25 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - Billetterie{% endblock %}
+{% block title %}{{ 'accueil.titre'|trans }} - {{ 'site.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Concerts à venir</h1>
+    <h1 class="mb-4">{{ 'accueil.titre'|trans }}</h1>
 
     {# filtre par catégorie #}
-    <div class="filtres">
-        <a href="{{ path('app_home') }}" class="btn {{ categorieChoisie is null ? 'btn-primary' : 'btn-outline-primary' }}">Toutes</a>
+    <div class="mb-4">
+        <a href="{{ path('app_home') }}" class="btn btn-sm {{ categorieChoisie is null ? 'btn-dark' : 'btn-outline-dark' }}">{{ 'accueil.toutes'|trans }}</a>
         {% for categorie in categories %}
-            <a href="{{ path('app_home', {categorie: categorie.id}) }}" class="btn {{ categorieChoisie and categorieChoisie.id == categorie.id ? 'btn-primary' : 'btn-outline-primary' }}">{{ categorie.nom }}</a>
+            <a href="{{ path('app_home', {categorie: categorie.id}) }}" class="btn btn-sm {{ categorieChoisie and categorieChoisie.id == categorie.id ? 'btn-dark' : 'btn-outline-dark' }}">{{ categorie.nom }}</a>
         {% endfor %}
     </div>
 
-    <div class="evenements">
+    <div class="row g-4">
         {% for evenement in evenements %}
-            {{ include('home/_carte_evenement.html.twig', {evenement: evenement}) }}
+            <div class="col-md-4">
+                {{ include('home/_carte_evenement.html.twig', {evenement: evenement}) }}
+            </div>
         {% else %}
-            <p>Aucun événement à venir pour le moment.</p>
+            <p>{{ 'accueil.aucun'|trans }}</p>
         {% endfor %}
     </div>
 {% endblock %}

@@ -1,45 +1,54 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ evenement.titre }} - Billetterie{% endblock %}
+{% block title %}{{ evenement.titre }} - {{ 'site.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>{{ evenement.titre }}</h1>
+    <div class="row g-4">
+        <div class="col-md-5">
+            {% if evenement.affiche %}
+                <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" class="img-fluid rounded affiche-grande">
+            {% endif %}
+        </div>
 
-    {% if evenement.affiche %}
-        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="400">
-    {% endif %}
+        <div class="col-md-7">
+            <span class="badge bg-dark">{{ evenement.categorie.nom }}</span>
+            <h1>{{ evenement.titre }}</h1>
+            <p>📅 {{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
+            <p>📍 {{ evenement.lieu }}</p>
+            <p class="fs-4 fw-bold">{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
+            <p>{{ evenement.description|nl2br }}</p>
 
-    <p>Catégorie : {{ evenement.categorie.nom }}</p>
-    <p>Date : {{ evenement.dateEvenement|date('d/m/Y à H:i') }}</p>
-    <p>Lieu : {{ evenement.lieu }}</p>
-    <p>Prix : {{ evenement.prix|number_format(2, ',', ' ') }} €</p>
-    <p>{{ evenement.description|nl2br }}</p>
+            {# traduction conditionnée : aucune place / 1 place / plusieurs places #}
+            <p class="fw-bold">{{ 'evenement.places_restantes'|trans({places: evenement.placesRestantes}) }}</p>
 
-    {# à traduire avec une traduction conditionnée (aucune place / 1 place / plusieurs places) #}
-    <p><strong>Places restantes : {{ evenement.placesRestantes }}</strong></p>
+            {# réservation : seulement si connecté, événement pas passé et places dispo #}
+            {% if form %}
+                {% if evenement.estPasse %}
+                    <div class="alert alert-secondary">{{ 'evenement.passe'|trans }}</div>
+                {% elseif evenement.placesRestantes <= 0 %}
+                    <div class="alert alert-secondary">{{ 'evenement.complet'|trans }}</div>
+                {% else %}
+                    <div class="card card-body mb-3">
+                        <h2 class="h5">{{ 'evenement.reserver'|trans }}</h2>
+                        {{ form_start(form) }}
+                            {{ form_widget(form) }}
+                            <button type="submit" class="btn btn-primary">{{ 'evenement.reserver'|trans }}</button>
+                        {{ form_end(form) }}
+                    </div>
+                {% endif %}
+            {% else %}
+                <p><a href="{{ path('app_login') }}">{{ 'evenement.connectez_vous'|trans }}</a></p>
+            {% endif %}
 
-    {# réservation : seulement si connecté, événement pas passé et places dispo #}
-    {% if form %}
-        {% if evenement.estPasse %}
-            <p>Cet événement est passé.</p>
-        {% elseif evenement.placesRestantes <= 0 %}
-            <p>Cet événement est complet.</p>
-        {% else %}
-            <h2>Réserver</h2>
-            {{ form_start(form) }}
-                {{ form_widget(form) }}
-                <button type="submit" class="btn btn-primary">Réserver</button>
-            {{ form_end(form) }}
-        {% endif %}
-    {% else %}
-        <p><a href="{{ path('app_login') }}">Connectez-vous</a> pour réserver.</p>
-    {% endif %}
+            {# boutons admin #}
+            {% if is_granted('ROLE_ADMIN') %}
+                <div class="d-flex gap-2 mb-3">
+                    <a href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-warning">{{ 'bouton.modifier'|trans }}</a>
+                    {{ include('admin/evenement/_delete_form.html.twig') }}
+                </div>
+            {% endif %}
 
-    {# boutons admin #}
-    {% if is_granted('ROLE_ADMIN') %}
-        <a href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-warning">Modifier</a>
-        {{ include('admin/evenement/_delete_form.html.twig') }}
-    {% endif %}
-
-    <a href="{{ path('app_home') }}">Retour aux événements</a>
+            <a href="{{ path('app_home') }}">← {{ 'evenement.retour'|trans }}</a>
+        </div>
+    </div>
 {% endblock %}

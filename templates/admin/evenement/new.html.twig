@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Ajouter un événement{% endblock %}
+{% block title %}{{ 'admin.evenements.ajouter'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Ajouter un événement</h1>
+    <h1 class="mb-4">{{ 'admin.evenements.ajouter'|trans }}</h1>
 
-    {{ include('admin/evenement/_form.html.twig', {button_label: 'Ajouter'}) }}
+    {{ include('admin/evenement/_form.html.twig', {button_label: 'bouton.ajouter'}) }}
 
-    <a href="{{ path('app_admin_evenement_index') }}">Retour à la liste</a>
+    <a href="{{ path('app_admin_evenement_index') }}" class="d-block mt-3">← {{ 'admin.retour_liste'|trans }}</a>
 {% endblock %}

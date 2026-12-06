@@ -1,19 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes réservations - Billetterie{% endblock %}
+{% block title %}{{ 'reservations.titre'|trans }} - {{ 'site.nom'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Mes réservations</h1>
+    <h1 class="mb-4">{{ 'reservations.titre'|trans }}</h1>
 
-    <table class="table">
+    <table class="table table-striped bg-white">
         <thead>
             <tr>
-                <th>Événement</th>
-                <th>Date de l'événement</th>
-                <th>Places</th>
-                <th>Montant</th>
-                <th>Réservé le</th>
-                <th>État</th>
+                <th>{{ 'reservations.evenement'|trans }}</th>
+                <th>{{ 'reservations.date_evenement'|trans }}</th>
+                <th>{{ 'reservations.places'|trans }}</th>
+                <th>{{ 'reservations.montant'|trans }}</th>
+                <th>{{ 'reservations.date_reservation'|trans }}</th>
+                <th>{{ 'reservations.etat'|trans }}</th>
                 <th></th>
             </tr>
         </thead>
@@ -25,20 +25,26 @@
                 <td>{{ reservation.nbPlaces }}</td>
                 <td>{{ reservation.montant|number_format(2, ',', ' ') }} €</td>
                 <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
-                <td>{{ reservation.etat ? 'Confirmée' : 'Annulée' }}</td>
+                <td>
+                    {% if reservation.etat %}
+                        <span class="badge bg-success">{{ 'reservations.confirmee'|trans }}</span>
+                    {% else %}
+                        <span class="badge bg-secondary">{{ 'reservations.annulee'|trans }}</span>
+                    {% endif %}
+                </td>
                 <td>
                     {# bouton d'annulation seulement si pas déjà annulée et événement pas passé #}
                     {% if reservation.etat and not reservation.evenement.estPasse %}
-                        <form method="post" action="{{ path('app_reservation_annuler', {id: reservation.id}) }}" onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+                        <form method="post" action="{{ path('app_reservation_annuler', {id: reservation.id}) }}" onsubmit="return confirm('{{ 'reservations.confirmer_annulation'|trans|e('js') }}');">
                             <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
-                            <button class="btn btn-danger">Annuler</button>
+                            <button class="btn btn-sm btn-danger">{{ 'bouton.annuler'|trans }}</button>
                         </form>
                     {% endif %}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="7">Vous n'avez aucune réservation.</td>
+                <td colspan="7">{{ 'reservations.aucune'|trans }}</td>
             </tr>
         {% endfor %}
         </tbody>

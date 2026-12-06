@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier la catégorie{% endblock %}
+{% block title %}{{ 'admin.categories.modifier'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Modifier la catégorie</h1>
+    <h1 class="mb-4">{{ 'admin.categories.modifier'|trans }}</h1>
 
-    {{ include('admin/categorie/_form.html.twig', {button_label: 'Modifier'}) }}
+    {{ include('admin/categorie/_form.html.twig', {button_label: 'bouton.modifier'}) }}
 
-    <a href="{{ path('app_admin_categorie_index') }}">Retour à la liste</a>
+    <a href="{{ path('app_admin_categorie_index') }}" class="d-block mt-3">← {{ 'admin.retour_liste'|trans }}</a>
 {% endblock %}

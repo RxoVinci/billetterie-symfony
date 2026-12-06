@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.locale }}">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Billetterie{% endblock %}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{{ 'site.nom'|trans }}{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🎤</text></svg>">
         {% block stylesheets %}
         {% endblock %}
@@ -12,29 +13,21 @@
         {% endblock %}
     </head>
     <body>
-        {# menu de base (à mettre en forme et à conditionner selon les rôles) #}
-        <nav>
-            <a href="{{ path('app_home') }}">Accueil</a>
-            {% if app.user %}
-                <a href="{{ path('app_mes_reservations') }}">Mes réservations</a>
-                <a href="{{ path('app_admin_evenement_index') }}">Admin événements</a>
-                <a href="{{ path('app_admin_categorie_index') }}">Admin catégories</a>
-                <a href="{{ path('app_logout') }}">Déconnexion</a>
-            {% else %}
-                <a href="{{ path('app_login') }}">Connexion</a>
-                <a href="{{ path('app_register') }}">Inscription</a>
-            {% endif %}
-        </nav>
+        {{ include('_menu.html.twig') }}
 
-        {# messages flash #}
-        {% for type, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ type }}">{{ message }}</div>
+        <main class="container my-4">
+            {# messages flash (le message est une clé de traduction) #}
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}">{{ message|trans }}</div>
+                {% endfor %}
             {% endfor %}
-        {% endfor %}
 
-        <main>
             {% block body %}{% endblock %}
         </main>
+
+        <footer class="text-center text-muted py-4">
+            {{ 'site.footer'|trans }}
+        </footer>
     </body>
 </html>

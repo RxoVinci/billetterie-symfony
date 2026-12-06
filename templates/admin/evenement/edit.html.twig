@@ -1,16 +1,16 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier l'événement{% endblock %}
+{% block title %}{{ 'admin.evenements.modifier'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Modifier « {{ evenement.titre }} »</h1>
+    <h1 class="mb-4">{{ 'admin.evenements.modifier'|trans }} : {{ evenement.titre }}</h1>
 
     {% if evenement.affiche %}
-        <p>Affiche actuelle :</p>
-        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="200">
+        <p>{{ 'admin.evenements.affiche_actuelle'|trans }}</p>
+        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="200" class="mb-3 rounded">
     {% endif %}
 
-    {{ include('admin/evenement/_form.html.twig', {button_label: 'Modifier'}) }}
+    {{ include('admin/evenement/_form.html.twig', {button_label: 'bouton.modifier'}) }}
 
-    <a href="{{ path('app_admin_evenement_index') }}">Retour à la liste</a>
+    <a href="{{ path('app_admin_evenement_index') }}" class="d-block mt-3">← {{ 'admin.retour_liste'|trans }}</a>
 {% endblock %}

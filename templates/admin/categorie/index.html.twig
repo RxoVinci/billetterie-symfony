@@ -1,18 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Administration des catégories{% endblock %}
+{% block title %}{{ 'admin.categories.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Administration des catégories</h1>
+    <h1 class="mb-4">{{ 'admin.categories.titre'|trans }}</h1>
 
-    <a href="{{ path('app_admin_categorie_new') }}" class="btn btn-success">Ajouter une catégorie</a>
+    <a href="{{ path('app_admin_categorie_new') }}" class="btn btn-success mb-3">{{ 'admin.categories.ajouter'|trans }}</a>
 
-    <table class="table">
+    <table class="table table-striped bg-white">
         <thead>
             <tr>
-                <th>Nom</th>
-                <th>Nombre d'événements</th>
-                <th>Actions</th>
+                <th>{{ 'form.nom'|trans }}</th>
+                <th>{{ 'admin.categories.nb_evenements'|trans }}</th>
+                <th>{{ 'admin.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -20,14 +20,14 @@
             <tr>
                 <td>{{ categorie.nom }}</td>
                 <td>{{ categorie.evenements|length }}</td>
-                <td>
-                    <a href="{{ path('app_admin_categorie_edit', {id: categorie.id}) }}" class="btn btn-warning">Modifier</a>
+                <td class="d-flex gap-2">
+                    <a href="{{ path('app_admin_categorie_edit', {id: categorie.id}) }}" class="btn btn-sm btn-warning">{{ 'bouton.modifier'|trans }}</a>
                     {{ include('admin/categorie/_delete_form.html.twig') }}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="3">Aucune catégorie.</td>
+                <td colspan="3">{{ 'admin.categories.aucune'|trans }}</td>
             </tr>
         {% endfor %}
         </tbody>

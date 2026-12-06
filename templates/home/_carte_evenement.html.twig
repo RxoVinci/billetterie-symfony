@@ -1,10 +1,12 @@
-<a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="card">
+<a href="{{ path('app_evenement_show', {id: evenement.id}) }}" class="card h-100 shadow-sm card-evenement">
     {% if evenement.affiche %}
-        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" width="250">
+        <img src="{{ asset('uploads/affiches/' ~ evenement.affiche) }}" alt="{{ evenement.titre }}" class="card-img-top affiche">
     {% endif %}
-    <h2>{{ evenement.titre }}</h2>
-    <p>{{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
-    <p>{{ evenement.lieu }}</p>
-    <p>{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
-    <p>{{ evenement.categorie.nom }}</p>
+    <div class="card-body">
+        <span class="badge bg-dark mb-2">{{ evenement.categorie.nom }}</span>
+        <h2 class="h5">{{ evenement.titre }}</h2>
+        <p class="mb-1">📅 {{ evenement.dateEvenement|date('d/m/Y H:i') }}</p>
+        <p class="mb-1">📍 {{ evenement.lieu }}</p>
+        <p class="fw-bold mb-0">{{ evenement.prix|number_format(2, ',', ' ') }} €</p>
+    </div>
 </a>

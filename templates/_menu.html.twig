@@ -1,0 +1,38 @@
+{# menu adapté selon le rôle de l'utilisateur connecté #}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{{ path('app_home') }}">🎤 {{ 'site.nom'|trans }}</a>
+
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">{{ 'menu.accueil'|trans }}</a></li>
+
+            {% if is_granted('ROLE_USER') %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_mes_reservations') }}">{{ 'menu.mes_reservations'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_mon_compte') }}">{{ 'menu.mon_compte'|trans }}</a></li>
+            {% endif %}
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_evenement_index') }}">{{ 'menu.admin_evenements'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_admin_categorie_index') }}">{{ 'menu.admin_categories'|trans }}</a></li>
+            {% endif %}
+
+            {% if is_granted('ROLE_SUPER_ADMIN') %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_super_admin') }}">{{ 'menu.super_admin'|trans }}</a></li>
+            {% endif %}
+        </ul>
+
+        <ul class="navbar-nav">
+            {% if app.user %}
+                <li class="nav-item"><span class="nav-link">{{ app.user.prenom }}</span></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_logout') }}">{{ 'menu.deconnexion'|trans }}</a></li>
+            {% else %}
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">{{ 'menu.connexion'|trans }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_register') }}">{{ 'menu.inscription'|trans }}</a></li>
+            {% endif %}
+
+            {# changement de langue #}
+            <li class="nav-item"><a class="nav-link" href="{{ path('app_langue', {locale: 'fr'}) }}">FR</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ path('app_langue', {locale: 'en'}) }}">EN</a></li>
+        </ul>
+    </div>
+</nav>

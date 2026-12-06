@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Administration des événements{% endblock %}
+{% block title %}{{ 'admin.evenements.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <h1>Administration des événements</h1>
+    <h1 class="mb-4">{{ 'admin.evenements.titre'|trans }}</h1>
 
-    <a href="{{ path('app_admin_evenement_new') }}" class="btn btn-success">Ajouter un événement</a>
+    <a href="{{ path('app_admin_evenement_new') }}" class="btn btn-success mb-3">{{ 'admin.evenements.ajouter'|trans }}</a>
 
-    <table class="table">
+    <table class="table table-striped bg-white">
         <thead>
             <tr>
-                <th>Titre</th>
-                <th>Date</th>
-                <th>Catégorie</th>
-                <th>Places restantes</th>
-                <th>Prix</th>
-                <th>Actions</th>
+                <th>{{ 'form.titre'|trans }}</th>
+                <th>{{ 'form.date'|trans }}</th>
+                <th>{{ 'form.categorie'|trans }}</th>
+                <th>{{ 'admin.evenements.places'|trans }}</th>
+                <th>{{ 'form.prix'|trans }}</th>
+                <th>{{ 'admin.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -26,14 +26,14 @@
                 <td>{{ evenement.categorie.nom }}</td>
                 <td>{{ evenement.placesRestantes }} / {{ evenement.nbPlaces }}</td>
                 <td>{{ evenement.prix|number_format(2, ',', ' ') }} €</td>
-                <td>
-                    <a href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-warning">Modifier</a>
+                <td class="d-flex gap-2">
+                    <a href="{{ path('app_admin_evenement_edit', {id: evenement.id}) }}" class="btn btn-sm btn-warning">{{ 'bouton.modifier'|trans }}</a>
                     {{ include('admin/evenement/_delete_form.html.twig') }}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">Aucun événement.</td>
+                <td colspan="6">{{ 'admin.evenements.aucun'|trans }}</td>
             </tr>
         {% endfor %}
         </tbody>
