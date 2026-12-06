@@ -42,13 +42,13 @@ final class EvenementAdminController extends AbstractController
             $em->persist($evenement);
             $em->flush();
 
-            $this->addFlash('success', 'L\'événement a bien été ajouté.');
+            $this->addFlash('success', 'flash.evenement.ajoute');
 
             return $this->redirectToRoute('app_admin_evenement_index');
         }
 
         if ($form->isSubmitted()) {
-            $this->addFlash('danger', 'L\'événement n\'a pas pu être ajouté, vérifiez le formulaire.');
+            $this->addFlash('danger', 'flash.evenement.erreur');
         }
 
         return $this->render('admin/evenement/new.html.twig', [
@@ -78,13 +78,13 @@ final class EvenementAdminController extends AbstractController
 
             $em->flush();
 
-            $this->addFlash('success', 'L\'événement a bien été modifié.');
+            $this->addFlash('success', 'flash.evenement.modifie');
 
             return $this->redirectToRoute('app_evenement_show', ['id' => $evenement->getId()]);
         }
 
         if ($form->isSubmitted()) {
-            $this->addFlash('danger', 'L\'événement n\'a pas pu être modifié, vérifiez le formulaire.');
+            $this->addFlash('danger', 'flash.evenement.erreur');
         }
 
         return $this->render('admin/evenement/edit.html.twig', [
@@ -100,9 +100,9 @@ final class EvenementAdminController extends AbstractController
             // l'affiche est supprimée du serveur par le PostRemove dans l'entité Evenement
             $em->remove($evenement);
             $em->flush();
-            $this->addFlash('success', 'L\'événement a bien été supprimé.');
+            $this->addFlash('success', 'flash.evenement.supprime');
         } else {
-            $this->addFlash('danger', 'Jeton de sécurité invalide, l\'événement n\'a pas été supprimé.');
+            $this->addFlash('danger', 'flash.csrf_invalide');
         }
 
         return $this->redirectToRoute('app_admin_evenement_index');

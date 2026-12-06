@@ -28,10 +28,10 @@ final class EvenementController extends AbstractController
 
             if ($form->isSubmitted() && $form->isValid()) {
                 if ($evenement->estPasse()) {
-                    $this->addFlash('danger', 'Cet événement est déjà passé, vous ne pouvez plus réserver.');
+                    $this->addFlash('danger', 'flash.reservation.passe');
                 } elseif ($reservation->getNbPlaces() > $evenement->getPlacesRestantes()) {
                     // on bloque si on demande plus de places qu'il n'en reste
-                    $this->addFlash('danger', 'Il ne reste pas assez de places pour cet événement.');
+                    $this->addFlash('danger', 'flash.reservation.pas_assez');
                 } else {
                     /** @var Utilisateur $utilisateur */
                     $utilisateur = $this->getUser();
@@ -43,7 +43,7 @@ final class EvenementController extends AbstractController
                     $em->persist($reservation);
                     $em->flush();
 
-                    $this->addFlash('success', 'Votre réservation a bien été enregistrée.');
+                    $this->addFlash('success', 'flash.reservation.ok');
 
                     return $this->redirectToRoute('app_mes_reservations');
                 }
@@ -52,7 +52,7 @@ final class EvenementController extends AbstractController
             }
 
             if ($form->isSubmitted()) {
-                $this->addFlash('danger', 'La réservation n\'a pas pu être enregistrée, vérifiez le formulaire.');
+                $this->addFlash('danger', 'flash.reservation.erreur');
             }
         }
 

@@ -1,0 +1,142 @@
+site:
+    nom: Rap Tickets
+    footer: Rap Tickets - IIM Symfony project
+
+menu:
+    accueil: Home
+    mes_reservations: My bookings
+    mon_compte: My account
+    admin_evenements: Events admin
+    admin_categories: Categories admin
+    super_admin: Super admin
+    connexion: Log in
+    inscription: Sign up
+    deconnexion: Log out
+
+accueil:
+    titre: Upcoming concerts
+    toutes: All
+    aucun: No upcoming events for now.
+
+evenement:
+    # conditional translation depending on the number of seats left
+    places_restantes: "{places, plural, =0 {No seats left} one {# seat left} other {# seats left}}"
+    passe: This event is over.
+    complet: This event is sold out.
+    reserver: Book
+    connectez_vous: Log in to book.
+    retour: Back to events
+
+reservations:
+    titre: My bookings
+    evenement: Event
+    date_evenement: Event date
+    places: Seats
+    montant: Amount
+    date_reservation: Booked on
+    etat: Status
+    confirmee: Confirmed
+    annulee: Cancelled
+    aucune: You have no bookings.
+    aucune_evenement: No bookings for this event.
+    confirmer_annulation: Do you really want to cancel this booking?
+
+connexion:
+    titre: Log in
+    bouton: Log in
+    pas_de_compte: No account yet?
+
+inscription:
+    titre: Sign up
+    bouton: Sign up
+    deja_compte: Already have an account?
+
+compte:
+    titre: My account
+
+form:
+    titre: Title
+    description: Description
+    date: Date and time
+    lieu: Venue
+    nb_places: Number of seats
+    prix: Price
+    categorie: Category
+    choisir_categorie: Choose a category
+    affiche: Poster (JPG, PNG or WEBP image, 2 MB max)
+    nom: Last name
+    prenom: First name
+    email: Email
+    mot_de_passe: Password
+
+bouton:
+    ajouter: Add
+    modifier: Edit
+    supprimer: Delete
+    annuler: Cancel
+    enregistrer: Save
+
+admin:
+    actions: Actions
+    retour_liste: Back to the list
+    evenements:
+        titre: Events administration
+        ajouter: Add an event
+        modifier: Edit the event
+        aucun: No events.
+        places: Seats left
+        affiche_actuelle: "Current poster:"
+        confirmer_suppression: Do you really want to delete this event?
+    categories:
+        titre: Categories administration
+        ajouter: Add a category
+        modifier: Edit the category
+        aucune: No categories.
+        nb_evenements: Number of events
+        confirmer_suppression: Do you really want to delete this category?
+
+super_admin:
+    titre: Super admin
+    complets: Sold out events
+    inscrits: Signed up today
+    reservations_par_evenement: Bookings by event
+    voir_reservations: See bookings
+    aucun_complet: No sold out events.
+    aucun_inscrit: Nobody signed up today.
+    date_inscription: Sign up date
+
+erreur:
+    titre: Error
+    "403": You are not allowed to access this page.
+    "404": This page does not exist.
+    "500": A server error occurred, please try again later.
+    autre: An error occurred.
+    retour: Back to home
+
+flash:
+    csrf_invalide: Invalid security token, the action was not done.
+    inscription:
+        ok: Your account has been created, you can log in.
+        erreur: Sign up failed, please check the form.
+    reservation:
+        ok: Your booking has been saved.
+        erreur: The booking could not be saved, please check the form.
+        passe: This event is over, you can no longer book.
+        pas_assez: There are not enough seats left for this event.
+    annulation:
+        ok: Your booking has been cancelled.
+        impossible: This booking can no longer be cancelled.
+    evenement:
+        ajoute: The event has been added.
+        modifie: The event has been updated.
+        supprime: The event has been deleted.
+        erreur: The event could not be saved, please check the form.
+    categorie:
+        ajoutee: The category has been added.
+        modifiee: The category has been updated.
+        supprimee: The category has been deleted.
+        erreur: The category could not be saved, please check the form.
+        non_vide: You cannot delete a category that still has events.
+    compte:
+        ok: Your information has been updated.
+        erreur: The update failed, please check the form.

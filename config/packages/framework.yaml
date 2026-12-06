@@ -3,6 +3,10 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    # langue par défaut du site + langues disponibles
+    default_locale: fr
+    enabled_locales: ['fr', 'en']
+
     # Note that the session will be started ONLY if you read or write from it.
     session:
         isolate_attributes: true

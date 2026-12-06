@@ -1,0 +1,42 @@
+champ:
+    trop_court: This field must be at least {{ limit }} characters long.
+    trop_long: This field must be at most {{ limit }} characters long.
+categorie:
+    nom:
+        obligatoire: The category name is required.
+evenement:
+    titre:
+        obligatoire: The title is required.
+    description:
+        obligatoire: The description is required.
+    date:
+        obligatoire: The event date is required.
+    lieu:
+        obligatoire: The venue is required.
+    places:
+        obligatoire: The number of seats is required.
+        positif: The number of seats must be greater than 0.
+    prix:
+        obligatoire: The price is required.
+        positif: The price cannot be negative.
+    categorie:
+        obligatoire: The category is required.
+    affiche:
+        obligatoire: The poster is required.
+        trop_lourde: The poster must not be bigger than 2 MB.
+        mauvais_type: The poster must be a JPG, PNG or WEBP image.
+reservation:
+    places:
+        obligatoire: The number of seats is required.
+        positif: You must book at least 1 seat.
+utilisateur:
+    email:
+        obligatoire: The email is required.
+        invalide: The email is not valid.
+        existe: An account already exists with this email.
+    nom:
+        obligatoire: The last name is required.
+    prenom:
+        obligatoire: The first name is required.
+    mdp:
+        obligatoire: The password is required.

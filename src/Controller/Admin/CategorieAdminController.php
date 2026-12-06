@@ -35,13 +35,13 @@ final class CategorieAdminController extends AbstractController
             $em->persist($categorie);
             $em->flush();
 
-            $this->addFlash('success', 'La catégorie a bien été ajoutée.');
+            $this->addFlash('success', 'flash.categorie.ajoutee');
 
             return $this->redirectToRoute('app_admin_categorie_index');
         }
 
         if ($form->isSubmitted()) {
-            $this->addFlash('danger', 'La catégorie n\'a pas pu être ajoutée, vérifiez le formulaire.');
+            $this->addFlash('danger', 'flash.categorie.erreur');
         }
 
         return $this->render('admin/categorie/new.html.twig', [
@@ -58,13 +58,13 @@ final class CategorieAdminController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->flush();
 
-            $this->addFlash('success', 'La catégorie a bien été modifiée.');
+            $this->addFlash('success', 'flash.categorie.modifiee');
 
             return $this->redirectToRoute('app_admin_categorie_index');
         }
 
         if ($form->isSubmitted()) {
-            $this->addFlash('danger', 'La catégorie n\'a pas pu être modifiée, vérifiez le formulaire.');
+            $this->addFlash('danger', 'flash.categorie.erreur');
         }
 
         return $this->render('admin/categorie/edit.html.twig', [
@@ -77,14 +77,14 @@ final class CategorieAdminController extends AbstractController
     public function delete(Categorie $categorie, Request $request, EntityManagerInterface $em): Response
     {
         if (!$this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
-            $this->addFlash('danger', 'Jeton de sécurité invalide, la catégorie n\'a pas été supprimée.');
+            $this->addFlash('danger', 'flash.csrf_invalide');
         } elseif (count($categorie->getEvenements()) > 0) {
             // on ne supprime pas une catégorie qui contient encore des événements
-            $this->addFlash('danger', 'Impossible de supprimer une catégorie qui contient des événements.');
+            $this->addFlash('danger', 'flash.categorie.non_vide');
         } else {
             $em->remove($categorie);
             $em->flush();
-            $this->addFlash('success', 'La catégorie a bien été supprimée.');
+            $this->addFlash('success', 'flash.categorie.supprimee');
         }
 
         return $this->redirectToRoute('app_admin_categorie_index');

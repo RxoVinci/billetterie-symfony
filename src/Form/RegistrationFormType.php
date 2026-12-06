@@ -17,22 +17,22 @@ class RegistrationFormType extends AbstractType
     {
         $builder
             ->add('nom', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'form.nom',
             ])
             ->add('prenom', TextType::class, [
-                'label' => 'Prénom',
+                'label' => 'form.prenom',
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Email',
+                'label' => 'form.email',
             ])
             // le mot de passe n'est pas relié à l'entité car on doit le hasher avant
             ->add('plainPassword', PasswordType::class, [
-                'label' => 'Mot de passe',
+                'label' => 'form.mot_de_passe',
                 'mapped' => false,
                 'attr' => ['autocomplete' => 'new-password'],
                 'constraints' => [
-                    new Assert\NotBlank(message: 'Le mot de passe est obligatoire.'),
-                    new Assert\Length(min: 6, max: 4096, minMessage: 'Le mot de passe doit faire au moins {{ limit }} caractères.'),
+                    new Assert\NotBlank(message: 'utilisateur.mdp.obligatoire'),
+                    new Assert\Length(min: 6, max: 4096, minMessage: 'champ.trop_court'),
                 ],
             ])
         ;

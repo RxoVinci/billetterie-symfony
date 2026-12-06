@@ -14,7 +14,7 @@ class CategorieType extends AbstractType
     {
         $builder
             ->add('nom', TextType::class, [
-                'label' => 'Nom',
+                'label' => 'form.nom',
             ])
         ;
     }

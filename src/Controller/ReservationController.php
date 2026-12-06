@@ -38,17 +38,17 @@ final class ReservationController extends AbstractController
 
         // vérification du jeton CSRF
         if (!$this->isCsrfTokenValid('annuler'.$reservation->getId(), $request->getPayload()->getString('_token'))) {
-            $this->addFlash('danger', 'Jeton de sécurité invalide, l\'annulation n\'a pas été faite.');
+            $this->addFlash('danger', 'flash.csrf_invalide');
 
             return $this->redirectToRoute('app_mes_reservations');
         }
 
         if (!$reservation->isEtat() || $reservation->getEvenement()->estPasse()) {
-            $this->addFlash('danger', 'Cette réservation ne peut plus être annulée.');
+            $this->addFlash('danger', 'flash.annulation.impossible');
         } else {
             $reservation->setEtat(false);
             $em->flush();
-            $this->addFlash('success', 'Votre réservation a bien été annulée.');
+            $this->addFlash('success', 'flash.annulation.ok');
         }
 
         return $this->redirectToRoute('app_mes_reservations');

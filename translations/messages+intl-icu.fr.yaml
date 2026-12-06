@@ -1,0 +1,142 @@
+site:
+    nom: Billetterie Rap
+    footer: Billetterie Rap - projet Symfony IIM
+
+menu:
+    accueil: Accueil
+    mes_reservations: Mes réservations
+    mon_compte: Mon compte
+    admin_evenements: Admin événements
+    admin_categories: Admin catégories
+    super_admin: Super admin
+    connexion: Connexion
+    inscription: Inscription
+    deconnexion: Déconnexion
+
+accueil:
+    titre: Concerts à venir
+    toutes: Toutes
+    aucun: Aucun événement à venir pour le moment.
+
+evenement:
+    # traduction conditionnée selon le nombre de places restantes
+    places_restantes: "{places, plural, =0 {Aucune place restante} one {# place restante} other {# places restantes}}"
+    passe: Cet événement est passé.
+    complet: Cet événement est complet.
+    reserver: Réserver
+    connectez_vous: Connectez-vous pour réserver.
+    retour: Retour aux événements
+
+reservations:
+    titre: Mes réservations
+    evenement: Événement
+    date_evenement: Date de l'événement
+    places: Places
+    montant: Montant
+    date_reservation: Réservé le
+    etat: État
+    confirmee: Confirmée
+    annulee: Annulée
+    aucune: Vous n'avez aucune réservation.
+    aucune_evenement: Aucune réservation pour cet événement.
+    confirmer_annulation: Voulez-vous vraiment annuler cette réservation ?
+
+connexion:
+    titre: Connexion
+    bouton: Se connecter
+    pas_de_compte: Pas encore de compte ?
+
+inscription:
+    titre: Inscription
+    bouton: S'inscrire
+    deja_compte: Déjà un compte ?
+
+compte:
+    titre: Mon compte
+
+form:
+    titre: Titre
+    description: Description
+    date: Date et heure
+    lieu: Lieu
+    nb_places: Nombre de places
+    prix: Prix
+    categorie: Catégorie
+    choisir_categorie: Choisir une catégorie
+    affiche: Affiche (image JPG, PNG ou WEBP, 2 Mo max)
+    nom: Nom
+    prenom: Prénom
+    email: Email
+    mot_de_passe: Mot de passe
+
+bouton:
+    ajouter: Ajouter
+    modifier: Modifier
+    supprimer: Supprimer
+    annuler: Annuler
+    enregistrer: Enregistrer
+
+admin:
+    actions: Actions
+    retour_liste: Retour à la liste
+    evenements:
+        titre: Administration des événements
+        ajouter: Ajouter un événement
+        modifier: Modifier l'événement
+        aucun: Aucun événement.
+        places: Places restantes
+        affiche_actuelle: "Affiche actuelle :"
+        confirmer_suppression: Voulez-vous vraiment supprimer cet événement ?
+    categories:
+        titre: Administration des catégories
+        ajouter: Ajouter une catégorie
+        modifier: Modifier la catégorie
+        aucune: Aucune catégorie.
+        nb_evenements: Nombre d'événements
+        confirmer_suppression: Voulez-vous vraiment supprimer cette catégorie ?
+
+super_admin:
+    titre: Super admin
+    complets: Événements complets
+    inscrits: Inscrits aujourd'hui
+    reservations_par_evenement: Réservations par événement
+    voir_reservations: Voir les réservations
+    aucun_complet: Aucun événement complet.
+    aucun_inscrit: Personne ne s'est inscrit aujourd'hui.
+    date_inscription: Date d'inscription
+
+erreur:
+    titre: Erreur
+    "403": Vous n'avez pas le droit d'accéder à cette page.
+    "404": Cette page n'existe pas.
+    "500": Une erreur est survenue sur le serveur, réessayez plus tard.
+    autre: Une erreur est survenue.
+    retour: Retour à l'accueil
+
+flash:
+    csrf_invalide: Jeton de sécurité invalide, l'action n'a pas été faite.
+    inscription:
+        ok: Votre compte a bien été créé, vous pouvez vous connecter.
+        erreur: L'inscription a échoué, vérifiez le formulaire.
+    reservation:
+        ok: Votre réservation a bien été enregistrée.
+        erreur: La réservation n'a pas pu être enregistrée, vérifiez le formulaire.
+        passe: Cet événement est déjà passé, vous ne pouvez plus réserver.
+        pas_assez: Il ne reste pas assez de places pour cet événement.
+    annulation:
+        ok: Votre réservation a bien été annulée.
+        impossible: Cette réservation ne peut plus être annulée.
+    evenement:
+        ajoute: L'événement a bien été ajouté.
+        modifie: L'événement a bien été modifié.
+        supprime: L'événement a bien été supprimé.
+        erreur: L'enregistrement de l'événement a échoué, vérifiez le formulaire.
+    categorie:
+        ajoutee: La catégorie a bien été ajoutée.
+        modifiee: La catégorie a bien été modifiée.
+        supprimee: La catégorie a bien été supprimée.
+        erreur: L'enregistrement de la catégorie a échoué, vérifiez le formulaire.
+        non_vide: Impossible de supprimer une catégorie qui contient des événements.
+    compte:
+        ok: Vos informations ont bien été modifiées.
+        erreur: La modification a échoué, vérifiez le formulaire.

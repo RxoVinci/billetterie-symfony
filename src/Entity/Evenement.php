@@ -19,30 +19,30 @@ class Evenement
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
-    #[Assert\Length(min: 2, max: 255, minMessage: 'Le titre doit faire au moins {{ limit }} caractères.', maxMessage: 'Le titre doit faire au maximum {{ limit }} caractères.')]
+    #[Assert\NotBlank(message: 'evenement.titre.obligatoire')]
+    #[Assert\Length(min: 2, max: 255, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank(message: 'La description est obligatoire.')]
+    #[Assert\NotBlank(message: 'evenement.description.obligatoire')]
     private ?string $description = null;
 
     #[ORM\Column]
-    #[Assert\NotNull(message: 'La date de l\'événement est obligatoire.')]
+    #[Assert\NotNull(message: 'evenement.date.obligatoire')]
     private ?\DateTimeImmutable $dateEvenement = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: 'Le lieu est obligatoire.')]
+    #[Assert\NotBlank(message: 'evenement.lieu.obligatoire')]
     private ?string $lieu = null;
 
     #[ORM\Column]
-    #[Assert\NotNull(message: 'Le nombre de places est obligatoire.')]
-    #[Assert\Positive(message: 'Le nombre de places doit être supérieur à 0.')]
+    #[Assert\NotNull(message: 'evenement.places.obligatoire')]
+    #[Assert\Positive(message: 'evenement.places.positif')]
     private ?int $nbPlaces = null;
 
     #[ORM\Column]
-    #[Assert\NotNull(message: 'Le prix est obligatoire.')]
-    #[Assert\PositiveOrZero(message: 'Le prix ne peut pas être négatif.')]
+    #[Assert\NotNull(message: 'evenement.prix.obligatoire')]
+    #[Assert\PositiveOrZero(message: 'evenement.prix.positif')]
     private ?float $prix = null;
 
     // on stocke seulement le nom du fichier, l'image est dans public/uploads/affiches
@@ -51,7 +51,7 @@ class Evenement
 
     #[ORM\ManyToOne(inversedBy: 'evenements')]
     #[ORM\JoinColumn(nullable: false)]
-    #[Assert\NotNull(message: 'La catégorie est obligatoire.')]
+    #[Assert\NotNull(message: 'evenement.categorie.obligatoire')]
     private ?Categorie $categorie = null;
 
     #[ORM\Column]

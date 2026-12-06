@@ -14,7 +14,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-#[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà avec cet email.')]
+#[UniqueEntity(fields: ['email'], message: 'utilisateur.email.existe')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -23,8 +23,8 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?int $id = null;
 
     #[ORM\Column(length: 180)]
-    #[Assert\NotBlank(message: 'L\'email est obligatoire.')]
-    #[Assert\Email(message: 'L\'email n\'est pas valide.')]
+    #[Assert\NotBlank(message: 'utilisateur.email.obligatoire')]
+    #[Assert\Email(message: 'utilisateur.email.invalide')]
     private ?string $email = null;
 
     /**
@@ -40,13 +40,13 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $password = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
-    #[Assert\Length(max: 100, maxMessage: 'Le nom doit faire au maximum {{ limit }} caractères.')]
+    #[Assert\NotBlank(message: 'utilisateur.nom.obligatoire')]
+    #[Assert\Length(max: 100, maxMessage: 'champ.trop_long')]
     private ?string $nom = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: 'Le prénom est obligatoire.')]
-    #[Assert\Length(max: 100, maxMessage: 'Le prénom doit faire au maximum {{ limit }} caractères.')]
+    #[Assert\NotBlank(message: 'utilisateur.prenom.obligatoire')]
+    #[Assert\Length(max: 100, maxMessage: 'champ.trop_long')]
     private ?string $prenom = null;
 
     #[ORM\Column]

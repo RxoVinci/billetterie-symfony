@@ -24,8 +24,8 @@ class Reservation
     private ?Evenement $evenement = null;
 
     #[ORM\Column]
-    #[Assert\NotNull(message: 'Le nombre de places est obligatoire.')]
-    #[Assert\Positive(message: 'Vous devez réserver au moins 1 place.')]
+    #[Assert\NotNull(message: 'reservation.places.obligatoire')]
+    #[Assert\Positive(message: 'reservation.places.positif')]
     private ?int $nbPlaces = null;
 
     #[ORM\Column]

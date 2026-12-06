@@ -17,8 +17,8 @@ class Categorie
     private ?int $id = null;
 
     #[ORM\Column(length: 100)]
-    #[Assert\NotBlank(message: 'Le nom de la catégorie est obligatoire.')]
-    #[Assert\Length(min: 2, max: 100, minMessage: 'Le nom doit faire au moins {{ limit }} caractères.', maxMessage: 'Le nom doit faire au maximum {{ limit }} caractères.')]
+    #[Assert\NotBlank(message: 'categorie.nom.obligatoire')]
+    #[Assert\Length(min: 2, max: 100, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
     private ?string $nom = null;
 
     /**

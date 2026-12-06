@@ -25,47 +25,47 @@ class EvenementType extends AbstractType
             new Assert\File(
                 maxSize: '2M',
                 mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-                maxSizeMessage: 'L\'affiche ne doit pas dépasser 2 Mo.',
-                mimeTypesMessage: 'L\'affiche doit être une image JPG, PNG ou WEBP.',
+                maxSizeMessage: 'evenement.affiche.trop_lourde',
+                mimeTypesMessage: 'evenement.affiche.mauvais_type',
             ),
         ];
 
         // à l'ajout l'affiche est obligatoire, à la modification non
         if ($options['affiche_obligatoire']) {
-            $contraintesAffiche[] = new Assert\NotNull(message: 'L\'affiche est obligatoire.');
+            $contraintesAffiche[] = new Assert\NotNull(message: 'evenement.affiche.obligatoire');
         }
 
         $builder
             ->add('titre', TextType::class, [
-                'label' => 'Titre',
+                'label' => 'form.titre',
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description',
+                'label' => 'form.description',
             ])
             ->add('dateEvenement', DateTimeType::class, [
-                'label' => 'Date et heure',
+                'label' => 'form.date',
                 'widget' => 'single_text',
                 'input' => 'datetime_immutable',
             ])
             ->add('lieu', TextType::class, [
-                'label' => 'Lieu',
+                'label' => 'form.lieu',
             ])
             ->add('nbPlaces', IntegerType::class, [
-                'label' => 'Nombre de places',
+                'label' => 'form.nb_places',
             ])
             ->add('prix', MoneyType::class, [
-                'label' => 'Prix',
+                'label' => 'form.prix',
                 'currency' => 'EUR',
             ])
             ->add('categorie', EntityType::class, [
                 'class' => Categorie::class,
                 'choice_label' => 'nom',
-                'label' => 'Catégorie',
-                'placeholder' => 'Choisir une catégorie',
+                'label' => 'form.categorie',
+                'placeholder' => 'form.choisir_categorie',
             ])
             // champ non relié à l'entité : on gère le fichier dans le contrôleur
             ->add('afficheFichier', FileType::class, [
-                'label' => 'Affiche (image)',
+                'label' => 'form.affiche',
                 'mapped' => false,
                 'required' => $options['affiche_obligatoire'],
                 'constraints' => $contraintesAffiche,

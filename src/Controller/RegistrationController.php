@@ -34,13 +34,13 @@ class RegistrationController extends AbstractController
             $em->persist($utilisateur);
             $em->flush();
 
-            $this->addFlash('success', 'Votre compte a bien été créé, vous pouvez vous connecter.');
+            $this->addFlash('success', 'flash.inscription.ok');
 
             return $this->redirectToRoute('app_login');
         }
 
         if ($form->isSubmitted()) {
-            $this->addFlash('danger', 'L\'inscription a échoué, vérifiez le formulaire.');
+            $this->addFlash('danger', 'flash.inscription.erreur');
         }
 
         return $this->render('registration/register.html.twig', [

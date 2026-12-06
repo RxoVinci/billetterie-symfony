@@ -1,0 +1,42 @@
+champ:
+    trop_court: Ce champ doit faire au moins {{ limit }} caractères.
+    trop_long: Ce champ doit faire au maximum {{ limit }} caractères.
+categorie:
+    nom:
+        obligatoire: Le nom de la catégorie est obligatoire.
+evenement:
+    titre:
+        obligatoire: Le titre est obligatoire.
+    description:
+        obligatoire: La description est obligatoire.
+    date:
+        obligatoire: La date de l'événement est obligatoire.
+    lieu:
+        obligatoire: Le lieu est obligatoire.
+    places:
+        obligatoire: Le nombre de places est obligatoire.
+        positif: Le nombre de places doit être supérieur à 0.
+    prix:
+        obligatoire: Le prix est obligatoire.
+        positif: Le prix ne peut pas être négatif.
+    categorie:
+        obligatoire: La catégorie est obligatoire.
+    affiche:
+        obligatoire: L'affiche est obligatoire.
+        trop_lourde: L'affiche ne doit pas dépasser 2 Mo.
+        mauvais_type: L'affiche doit être une image JPG, PNG ou WEBP.
+reservation:
+    places:
+        obligatoire: Le nombre de places est obligatoire.
+        positif: Vous devez réserver au moins 1 place.
+utilisateur:
+    email:
+        obligatoire: L'email est obligatoire.
+        invalide: L'email n'est pas valide.
+        existe: Un compte existe déjà avec cet email.
+    nom:
+        obligatoire: Le nom est obligatoire.
+    prenom:
+        obligatoire: Le prénom est obligatoire.
+    mdp:
+        obligatoire: Le mot de passe est obligatoire.

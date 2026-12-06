@@ -15,7 +15,7 @@ class ReservationType extends AbstractType
         // seulement le nombre de places : l'utilisateur et l'événement sont mis dans le contrôleur
         $builder
             ->add('nbPlaces', IntegerType::class, [
-                'label' => 'Nombre de places',
+                'label' => 'form.nb_places',
                 'attr' => ['min' => 1],
             ])
         ;
