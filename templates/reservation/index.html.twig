@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations - Billetterie{% endblock %}
+
+{% block body %}
+    <h1>Mes réservations</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Événement</th>
+                <th>Date de l'événement</th>
+                <th>Places</th>
+                <th>Montant</th>
+                <th>Réservé le</th>
+                <th>État</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for reservation in reservations %}
+            <tr>
+                <td><a href="{{ path('app_evenement_show', {id: reservation.evenement.id}) }}">{{ reservation.evenement.titre }}</a></td>
+                <td>{{ reservation.evenement.dateEvenement|date('d/m/Y H:i') }}</td>
+                <td>{{ reservation.nbPlaces }}</td>
+                <td>{{ reservation.montant|number_format(2, ',', ' ') }} €</td>
+                <td>{{ reservation.dateReservation|date('d/m/Y H:i') }}</td>
+                <td>{{ reservation.etat ? 'Confirmée' : 'Annulée' }}</td>
+                <td>
+                    {# bouton d'annulation seulement si pas déjà annulée et événement pas passé #}
+                    {% if reservation.etat and not reservation.evenement.estPasse %}
+                        <form method="post" action="{{ path('app_reservation_annuler', {id: reservation.id}) }}" onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('annuler' ~ reservation.id) }}">
+                            <button class="btn btn-danger">Annuler</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Vous n'avez aucune réservation.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
